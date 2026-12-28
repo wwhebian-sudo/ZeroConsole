@@ -381,10 +381,10 @@ class PocketConFBApp:
         self._lock = threading.Lock()
         self._load_config()
 
-        # Welcome banner in terminal
+        # Welcome banner in terminal (pure ASCII for crisp monospace alignment)
         self.term.append_info("PocketCon v0.3 - CardputerZero Console Tool")
         self.term.append_info("Vendors: Cisco / Ruijie / Huawei (9600 8N1)")
-        self.term.append_info("ESC:菜单  长按ESC 2s:退出  菜单免Fn: F/Z/X/C")
+        self.term.append_info("ESC:Menu  Hold ESC 2s:Exit  Nav:F/Z/X/C")
         self.term.append_info("")
 
     def _load_config(self) -> None:
@@ -999,7 +999,8 @@ class PocketConFBApp:
                 col = ACCENT
             elif self.vendor.has_error(line):
                 col = RED
-            d.text((3, y), line[:TERM_COLS], font=self.mono, fill=col)
+            line_font = self.mono if line.isascii() else self.ui_small
+            d.text((3, y), line[:TERM_COLS], font=line_font, fill=col)
             if i == len(lines) - 1 and self.view == "terminal" and self.term.scroll_offset == 0:
                 if int(time.time() * 2) % 2 == 0:
                     cx = min(WIDTH - 6, 3 + len(line[:TERM_COLS]) * 6)
