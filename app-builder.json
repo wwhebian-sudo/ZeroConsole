@@ -1,0 +1,21 @@
+{
+  "name": "pocketcon",
+  "displayName": "PocketCon",
+  "version": "0.3.0",
+  "architecture": "arm64",
+  "license": "MIT",
+  "entry": "/usr/share/APPLaunch/applications/pocketcon.desktop",
+  "icon": "share/images/pocketcon.png",
+  "store": {
+    "title": "PocketCon",
+    "summary": "Pocket USB serial console tool for Cisco, Ruijie, and Huawei switches & routers.",
+    "categories": ["System Tools", "Hardware & IoT"],
+    "share_code": "PCON",
+    "screenshots": [
+      "screenshots/01_terminal.png",
+      "screenshots/02_menu.png",
+      "screenshots/03_wizard.png",
+      "screenshots/04_export.png"
+    ]
+  }
+}

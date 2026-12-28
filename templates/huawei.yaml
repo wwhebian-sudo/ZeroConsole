@@ -1,0 +1,138 @@
+id: huawei
+name: 华为 VRP
+short: HUA
+default_baud: 9600
+paging_markers:
+  - "---- More ----"
+  - "--More--"
+error_patterns:
+  - "% Invalid input"
+  - "% Ambiguous command"
+  - "% Incomplete command"
+  - "% Unknown command"
+  - "^\\s*Error: Unrecognized command"
+  - "^\\s*Error: Wrong parameter"
+  - "^\\s*Error: Incomplete command"
+  - "^\\s*Error: Ambiguous command"
+  - "^\\s*Error:"
+hostname_regex: "^[<\\[]([^<>\\[\\]\\s]+)[>\\]]\\s*$"
+disable_paging:
+  - "screen-length 0 temporary"
+enable_paging:
+  - "screen-length 24 temporary"
+show_run_cmd: "display current-configuration"
+save_cmd:
+  - "return"
+  - "save"
+inspect_cmds:
+  - "screen-length 0 temporary"
+  - "display version"
+  - "display ip interface brief"
+  - "display vlan"
+  - "display interface brief"
+  - "display lldp neighbor brief"
+  - "display logbuffer"
+  - "screen-length 24 temporary"
+snippets:
+  - label: "接口 IP brief"
+    cmd: "display ip interface brief"
+  - label: "接口状态 brief"
+    cmd: "display interface brief"
+  - label: "VLAN 列表"
+    cmd: "display vlan"
+  - label: "LLDP 邻居"
+    cmd: "display lldp neighbor brief"
+  - label: "路由表"
+    cmd: "display ip routing-table"
+  - label: "MAC 地址表"
+    cmd: "display mac-address"
+  - label: "ARP 表"
+    cmd: "display arp"
+  - label: "保存配置 (save)"
+    cmd: "save"
+  - label: "进系统视图 (sys)"
+    cmd: "system-view"
+  - label: "退回用户视图"
+    cmd: "return"
+  - label: "关闭分页"
+    cmd: "screen-length 0 temporary"
+templates:
+  - id: huawei_init_sw
+    name: "交换机开箱初始化"
+    desc: "sysname/Vlanif/默认路由/SSH"
+    fields:
+      - { name: hostname, label: "设备名", default: "HW-SW-01" }
+      - { name: mgmt_vlan, label: "管理VLAN", default: "1" }
+      - { name: mgmt_ip, label: "管理IP", default: "192.168.10.2" }
+      - { name: mask, label: "子网掩码", default: "255.255.255.0" }
+      - { name: gw, label: "默认网关", default: "192.168.10.1" }
+      - { name: user, label: "SSH用户", default: "admin" }
+      - { name: password, label: "登录密码", default: "Huawei@1234" }
+    commands:
+      - "system-view"
+      - "sysname {hostname}"
+      - "vlan {mgmt_vlan}"
+      - "quit"
+      - "interface Vlanif{mgmt_vlan}"
+      - "ip address {mgmt_ip} {mask}"
+      - "quit"
+      - "ip route-static 0.0.0.0 0.0.0.0 {gw}"
+      - "stelnet server enable"
+      - "aaa"
+      - "local-user {user} password irreversible-cipher {password}"
+      - "local-user {user} privilege level 15"
+      - "local-user {user} service-type ssh terminal"
+      - "quit"
+      - "user-interface vty 0 4"
+      - "authentication-mode aaa"
+      - "protocol inbound ssh"
+      - "quit"
+      - "ssh user {user} authentication-type password"
+      - "ssh user {user} service-type stelnet"
+      - "return"
+  - id: huawei_access
+    name: "批量 Access 端口"
+    desc: "加入 VLAN + edged-port"
+    fields:
+      - { name: iface, label: "接口范围", default: "GigabitEthernet0/0/1 to 0/0/12" }
+      - { name: vlan, label: "VLAN ID", default: "10" }
+      - { name: desc, label: "描述", default: "USER_ACCESS" }
+    commands:
+      - "system-view"
+      - "vlan {vlan}"
+      - "quit"
+      - "port-group group-member {iface}"
+      - "description {desc}"
+      - "port link-type access"
+      - "port default vlan {vlan}"
+      - "stp edged-port enable"
+      - "return"
+  - id: huawei_trunk
+    name: "Trunk 上联端口"
+    desc: "配置 Trunk 及放通 VLAN"
+    fields:
+      - { name: iface, label: "接口", default: "GigabitEthernet0/0/24" }
+      - { name: vlans, label: "放通VLAN", default: "10 20 30" }
+      - { name: desc, label: "描述", default: "UPLINK_TRUNK" }
+    commands:
+      - "system-view"
+      - "interface {iface}"
+      - "description {desc}"
+      - "port link-type trunk"
+      - "port trunk allow-pass vlan {vlans}"
+      - "return"
+  - id: huawei_rtr_ip
+    name: "路由器接口配 IP"
+    desc: "三层口配 IP + 描述"
+    fields:
+      - { name: iface, label: "接口", default: "GigabitEthernet0/0/0" }
+      - { name: ip, label: "IP地址", default: "192.168.1.1" }
+      - { name: mask, label: "掩码", default: "255.255.255.0" }
+      - { name: desc, label: "描述", default: "LAN_GW" }
+    commands:
+      - "system-view"
+      - "interface {iface}"
+      - "description {desc}"
+      - "ip address {ip} {mask}"
+      - "undo shutdown"
+      - "return"

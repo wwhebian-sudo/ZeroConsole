@@ -1,0 +1,126 @@
+id: ruijie
+name: 锐捷 RGOS
+short: RUI
+default_baud: 9600
+paging_markers:
+  - "--More--"
+error_patterns:
+  - "% Invalid input"
+  - "% Ambiguous command"
+  - "% Incomplete command"
+  - "% Unknown command"
+hostname_regex: "^([A-Za-z0-9_.\\-]+)(?:\\([^)]*\\))?[>#]\\s*$"
+disable_paging:
+  - "terminal length 0"
+enable_paging:
+  - "terminal length 24"
+show_run_cmd: "show running-config"
+save_cmd:
+  - "end"
+  - "write"
+inspect_cmds:
+  - "terminal length 0"
+  - "show version"
+  - "show ip interface brief"
+  - "show vlan"
+  - "show interfaces status"
+  - "show lldp neighbors"
+  - "show log"
+  - "terminal length 24"
+snippets:
+  - label: "接口状态 brief"
+    cmd: "show ip interface brief"
+  - label: "VLAN 列表"
+    cmd: "show vlan"
+  - label: "LLDP 邻居"
+    cmd: "show lldp neighbors"
+  - label: "路由表"
+    cmd: "show ip route"
+  - label: "MAC 地址表"
+    cmd: "show mac-address-table"
+  - label: "ARP 表"
+    cmd: "show arp"
+  - label: "端口状态"
+    cmd: "show interfaces status"
+  - label: "保存配置 (wr)"
+    cmd: "write"
+  - label: "进特权 (enable)"
+    cmd: "enable"
+  - label: "进全局配置"
+    cmd: "configure terminal"
+  - label: "关闭分页 (len 0)"
+    cmd: "terminal length 0"
+templates:
+  - id: ruijie_init_sw
+    name: "交换机开箱初始化"
+    desc: "Hostname/管理IP/网关/Enable/SSH"
+    fields:
+      - { name: hostname, label: "设备名", default: "RG-SW-01" }
+      - { name: mgmt_vlan, label: "管理VLAN", default: "1" }
+      - { name: mgmt_ip, label: "管理IP", default: "192.168.10.2" }
+      - { name: mask, label: "子网掩码", default: "255.255.255.0" }
+      - { name: gw, label: "默认网关", default: "192.168.10.1" }
+      - { name: user, label: "管理用户", default: "admin" }
+      - { name: password, label: "登录密码", default: "Ruijie@1234" }
+    commands:
+      - "configure terminal"
+      - "hostname {hostname}"
+      - "enable service ssh-server"
+      - "enable secret {password}"
+      - "username {user} privilege 15 password {password}"
+      - "interface vlan {mgmt_vlan}"
+      - "ip address {mgmt_ip} {mask}"
+      - "no shutdown"
+      - "exit"
+      - "ip route 0.0.0.0 0.0.0.0 {gw}"
+      - "line vty 0 4"
+      - "login local"
+      - "transport input ssh"
+      - "end"
+      - "write"
+  - id: ruijie_access
+    name: "批量 Access 端口"
+    desc: "划分 VLAN + PortFast"
+    fields:
+      - { name: iface, label: "接口范围", default: "Gi0/1-12" }
+      - { name: vlan, label: "VLAN ID", default: "10" }
+      - { name: desc, label: "描述", default: "USER_ACCESS" }
+    commands:
+      - "configure terminal"
+      - "interface range {iface}"
+      - "description {desc}"
+      - "switchport mode access"
+      - "switchport access vlan {vlan}"
+      - "spanning-tree portfast"
+      - "no shutdown"
+      - "end"
+  - id: ruijie_trunk
+    name: "Trunk 上联端口"
+    desc: "配置 Trunk 及允许 VLAN"
+    fields:
+      - { name: iface, label: "接口", default: "Gi0/24" }
+      - { name: vlans, label: "允许VLAN", default: "10,20,30" }
+      - { name: desc, label: "描述", default: "UPLINK_TRUNK" }
+    commands:
+      - "configure terminal"
+      - "interface {iface}"
+      - "description {desc}"
+      - "switchport mode trunk"
+      - "switchport trunk allowed vlan only {vlans}"
+      - "no shutdown"
+      - "end"
+  - id: ruijie_rtr_ip
+    name: "路由器接口配 IP"
+    desc: "三层口配 IP + 描述"
+    fields:
+      - { name: iface, label: "接口", default: "Gi0/0" }
+      - { name: ip, label: "IP地址", default: "192.168.1.1" }
+      - { name: mask, label: "掩码", default: "255.255.255.0" }
+      - { name: desc, label: "描述", default: "LAN_GW" }
+    commands:
+      - "configure terminal"
+      - "interface {iface}"
+      - "description {desc}"
+      - "ip address {ip} {mask}"
+      - "no shutdown"
+      - "end"

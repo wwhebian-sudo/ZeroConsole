@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=PocketCon
+Comment=Pocket Console Tool for Cisco / Ruijie / Huawei Switches & Routers
+Exec=/usr/share/PocketCon/run.sh
+Terminal=false
+Icon=share/images/pocketcon.png
+Type=Application
+Categories=System;Network;Utility;
