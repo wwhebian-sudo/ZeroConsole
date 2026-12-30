@@ -288,7 +288,7 @@ class KeyboardReader:
                 time.sleep(0.05)
 
 
-class PocketConFBApp:
+class ZeroConsoleFBApp:
     """Framebuffer UI app for M5Stack CardputerZero (320x170 RGB565)."""
 
     def __init__(
@@ -382,7 +382,7 @@ class PocketConFBApp:
         self._load_config()
 
         # Welcome banner in terminal (pure ASCII for crisp monospace alignment)
-        self.term.append_info("PocketCon v0.3 - CardputerZero Console Tool")
+        self.term.append_info("ZeroConsole v0.3 - CardputerZero Console Tool")
         self.term.append_info("Vendors: Cisco / Ruijie / Huawei (9600 8N1)")
         self.term.append_info("ESC:Menu  Hold ESC 2s:Exit  Nav:F/Z/X/C")
         self.term.append_info("")
@@ -492,7 +492,7 @@ class PocketConFBApp:
             ("log_toggle", f"8. 会话日志: {'开启' if self.serial.logging_enabled else '关闭'}"),
             ("logs", "9. 查看已保存日志/备份"),
             ("export", "A. 网页导出日志 (局域网)"),
-            ("exit", "0. 退出 PocketCon"),
+            ("exit", "0. 退出 ZeroConsole"),
         ]
 
     def _enter_view(self, view: str) -> None:
@@ -1063,7 +1063,7 @@ class PocketConFBApp:
 
     def _draw_overlay(self, d: ImageDraw.ImageDraw) -> None:
         if self.view == "menu":
-            x, y, x1, y1 = self._draw_box(d, f"PocketCon 菜单  [{self.vendor.name}]")
+            x, y, x1, y1 = self._draw_box(d, f"ZeroConsole 菜单  [{self.vendor.name}]")
             labels = [lbl for _, lbl in self._menu_items()]
             self._draw_list(d, labels, self.sel, x, y, y1 - y, row_h=14)
         elif self.view == "ports":

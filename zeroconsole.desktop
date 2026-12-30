@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=PocketCon
+Name=ZeroConsole
 Comment=Pocket Console Tool for Cisco / Ruijie / Huawei Switches & Routers
-Exec=/usr/share/PocketCon/run.sh
+Exec=/usr/share/ZeroConsole/run.sh
 Terminal=false
-Icon=share/images/pocketcon.png
+Icon=share/images/zeroconsole.png
 Type=Application
 Categories=System;Network;Utility;

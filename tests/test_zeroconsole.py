@@ -13,7 +13,7 @@ from typing import List
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from fb_ui import PocketConFBApp, _rgb888_to_rgb565
+from fb_ui import ZeroConsoleFBApp, _rgb888_to_rgb565
 from serial_mgr import SerialManager
 from term_buf import TerminalBuffer, clean_serial_text
 from vendors import load_vendors
@@ -155,7 +155,7 @@ def attach_fake_serial(mgr: SerialManager, fake: FakeSwitchSerial) -> None:
     mgr._reader.start()
 
 
-class TestPocketCon(unittest.TestCase):
+class TestZeroConsole(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.vendors = {v.id: v for v in load_vendors(os.path.join(ROOT, "templates"))}
@@ -249,7 +249,7 @@ class TestPocketCon(unittest.TestCase):
                 mgr.disconnect()
 
     def test_all_ui_views_and_key_navigation(self) -> None:
-        app = PocketConFBApp(list(self.vendors.values()), self.tmp.name)
+        app = ZeroConsoleFBApp(list(self.vendors.values()), self.tmp.name)
         sample_log = os.path.join(self.tmp.name, "20261228_backup_SW-01.cfg")
         with open(sample_log, "w", encoding="utf-8") as f:
             f.write("!\nhostname SW-01\n" + "\n".join(f"interface Gi1/0/{i}" for i in range(1, 20)))
@@ -309,7 +309,7 @@ class TestPocketCon(unittest.TestCase):
             self.assertEqual(frame.size, (320, 170))
 
     def test_bare_keys_and_long_esc(self) -> None:
-        app = PocketConFBApp(list(self.vendors.values()), self.tmp.name)
+        app = ZeroConsoleFBApp(list(self.vendors.values()), self.tmp.name)
         app._on_key("ESC", "")
         self.assertEqual(app.view, "menu")
         app._on_key("CHAR", "x")
@@ -357,7 +357,7 @@ class TestPocketCon(unittest.TestCase):
             f.write("old data\n")
 
         # Save vendor=huawei, baud=115200, logging=False
-        app1 = PocketConFBApp(list(self.vendors.values()), log_dir, config_path=cfg_path)
+        app1 = ZeroConsoleFBApp(list(self.vendors.values()), log_dir, config_path=cfg_path)
         app1._enter_view("vendors")
         app1._on_key("DOWN", "")
         app1._on_key("DOWN", "")
@@ -368,7 +368,7 @@ class TestPocketCon(unittest.TestCase):
         self.assertFalse(app1.serial.logging_enabled)
 
         # Reload in fresh instance -> preferences restored!
-        app2 = PocketConFBApp(list(self.vendors.values()), log_dir, config_path=cfg_path)
+        app2 = ZeroConsoleFBApp(list(self.vendors.values()), log_dir, config_path=cfg_path)
         self.assertEqual(app2.vendor.id, "huawei")
         self.assertEqual(app2.selected_baud_idx, 4)
         self.assertFalse(app2.serial.logging_enabled)

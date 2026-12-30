@@ -1,16 +1,16 @@
 {
-  "name": "pocketcon",
-  "displayName": "PocketCon",
+  "name": "zeroconsole",
+  "displayName": "ZeroConsole",
   "version": "0.3.0",
   "architecture": "arm64",
   "license": "MIT",
-  "entry": "/usr/share/APPLaunch/applications/pocketcon.desktop",
-  "icon": "share/images/pocketcon.png",
+  "entry": "/usr/share/APPLaunch/applications/zeroconsole.desktop",
+  "icon": "share/images/zeroconsole.png",
   "store": {
-    "title": "PocketCon",
+    "title": "ZeroConsole",
     "summary": "Pocket USB serial console tool for Cisco, Ruijie, and Huawei switches & routers.",
     "categories": ["System Tools", "Hardware & IoT"],
-    "share_code": "PCON",
+    "share_code": "ZCON",
     "screenshots": [
       "screenshots/01_terminal.png",
       "screenshots/02_menu.png",

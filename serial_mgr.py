@@ -137,7 +137,7 @@ class SerialManager:
         self.log_path = os.path.join(self.log_dir, f"{ts}_{short}.log")
         try:
             self._log_file = open(self.log_path, "ab", buffering=0)
-            header = f"\n=== PocketCon Session {ts} {port} {self.baud} 8N1 ===\n"
+            header = f"\n=== ZeroConsole Session {ts} {port} {self.baud} 8N1 ===\n"
             self._log_file.write(header.encode("utf-8", errors="replace"))
         except Exception:
             self._log_file = None

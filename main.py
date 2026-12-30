@@ -10,12 +10,12 @@ from vendors import load_vendors
 def _default_data_dir() -> str:
     xdg = os.environ.get("XDG_DATA_HOME", "").strip()
     if xdg:
-        return os.path.join(xdg, "PocketCon")
-    return os.path.join(os.path.expanduser("~"), ".local", "share", "PocketCon")
+        return os.path.join(xdg, "ZeroConsole")
+    return os.path.join(os.path.expanduser("~"), ".local", "share", "ZeroConsole")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="PocketCon - CardputerZero Network Console Tool")
+    parser = argparse.ArgumentParser(description="ZeroConsole - CardputerZero Network Console Tool")
     parser.add_argument("--fb", action="store_true", help="Run directly on /dev/fb0 framebuffer (CardputerZero)")
     parser.add_argument("--fb-dev", default="/dev/fb0", help="Framebuffer device path")
     parser.add_argument("--data-dir", default="", help="Override user data directory (logs & config)")
@@ -36,9 +36,9 @@ def main() -> int:
         return 1
 
     if args.screenshot:
-        from fb_ui import PocketConFBApp
+        from fb_ui import ZeroConsoleFBApp
 
-        app = PocketConFBApp(vendors=vendors, log_dir=log_dir, config_path=config_path)
+        app = ZeroConsoleFBApp(vendors=vendors, log_dir=log_dir, config_path=config_path)
         app.hostname = "SW-CORE-01"
         app.term.append_info("SW-CORE-01>enable")
         app.term.append_info("SW-CORE-01#show ip int brief")
@@ -61,13 +61,13 @@ def main() -> int:
         return 0
 
     if args.fb or os.path.exists(args.fb_dev):
-        from fb_ui import PocketConFBApp
+        from fb_ui import ZeroConsoleFBApp
 
-        app = PocketConFBApp(vendors=vendors, log_dir=log_dir, fb_path=args.fb_dev, config_path=config_path)
+        app = ZeroConsoleFBApp(vendors=vendors, log_dir=log_dir, fb_path=args.fb_dev, config_path=config_path)
         app.run_fb()
         return 0
 
-    print("PocketCon: /dev/fb0 not found. Use --screenshot <out.png> on PC.")
+    print("ZeroConsole: /dev/fb0 not found. Use --screenshot <out.png> on PC.")
     return 1
 
 

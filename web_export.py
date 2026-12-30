@@ -22,7 +22,7 @@ def get_lan_ip() -> str:
 
 
 class LogExportServer:
-    """Temporary lightweight HTTP server to download PocketCon logs/backups over LAN."""
+    """Temporary lightweight HTTP server to download ZeroConsole logs/backups over LAN."""
 
     def __init__(self, log_dir: str, port: int = 8080) -> None:
         self.log_dir = os.path.abspath(log_dir)
@@ -94,7 +94,7 @@ class LogExportServer:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PocketCon 日志导出</title>
+<title>ZeroConsole 日志导出</title>
 <style>
 body{{background:#0d1117;color:#e6edf3;font-family:system-ui,monospace;margin:0;padding:24px}}
 .card{{max-width:720px;margin:0 auto;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:18px}}
@@ -110,7 +110,7 @@ a:hover{{text-decoration:underline}}
 </head>
 <body>
 <div class="card">
-<h1>PocketCon 日志 / 配置备份</h1>
+<h1>ZeroConsole 日志 / 配置备份</h1>
 <p>点击文件名即可下载。下载完成后可在 CardputerZero 上按 ESC 关闭本服务。</p>
 <table>{body_rows}</table>
 </div>

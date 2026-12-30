@@ -18,5 +18,5 @@ d.line((16, 34, 26, 41), fill=(63, 185, 80, 255), width=4)
 d.line((26, 41, 16, 48), fill=(63, 185, 80, 255), width=4)
 d.line((31, 48, 46, 48), fill=(230, 237, 243, 255), width=4)
 
-img.save("share/images/pocketcon.png")
-print("Icon created: share/images/pocketcon.png")
+img.save("share/images/zeroconsole.png")
+print("Icon created: share/images/zeroconsole.png")

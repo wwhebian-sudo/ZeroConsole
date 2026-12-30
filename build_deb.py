@@ -6,11 +6,11 @@ import tarfile
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PKG_NAME = "pocketcon"
+PKG_NAME = "zeroconsole"
 VERSION = "0.3.0"
 ARCH = "arm64"
 OUT_DEB = os.path.join(ROOT, f"{PKG_NAME}_{VERSION}_{ARCH}.deb")
-APP_INSTALL_PREFIX = "./usr/share/PocketCon"
+APP_INSTALL_PREFIX = "./usr/share/ZeroConsole"
 
 
 def _ar_member(name: str, data: bytes) -> bytes:
@@ -70,7 +70,7 @@ def build() -> str:
             f"Section: net\n"
             f"Priority: optional\n"
             f"Architecture: {ARCH}\n"
-            f"Maintainer: PocketCon <pocketcon@local>\n"
+            f"Maintainer: ZeroConsole <zeroconsole@local>\n"
             f"Depends: python3, python3-serial, python3-pil, python3-yaml, python3-evdev\n"
             f"Description: Pocket Console tool for CardputerZero\n"
             f" Multi-vendor (Cisco / Ruijie / Huawei) USB serial console tool\n"
@@ -82,13 +82,13 @@ def build() -> str:
         postinst = (
             "#!/bin/sh\n"
             "set -e\n"
-            "chmod 755 /usr/share/PocketCon/run.sh\n"
+            "chmod 755 /usr/share/ZeroConsole/run.sh\n"
             "exit 0\n"
         ).encode("utf-8")
         _add_bytes(tf, "./postinst", postinst, 0o755)
     control_gz = control_buf.getvalue()
 
-    # 2. data.tar.gz (100% user-agnostic under /usr/share/PocketCon with explicit dirs for dpkg)
+    # 2. data.tar.gz (100% user-agnostic under /usr/share/ZeroConsole with explicit dirs for dpkg)
     data_buf = io.BytesIO()
     with tarfile.open(fileobj=data_buf, mode="w:gz") as tf:
         for d in (
@@ -109,10 +109,10 @@ def build() -> str:
         _add_bytes(tf, f"{APP_INSTALL_PREFIX}/run.sh", _read_lf(os.path.join(ROOT, "run.sh")), 0o755)
         for yname in ("cisco.yaml", "ruijie.yaml", "huawei.yaml"):
             _add_bytes(tf, f"{APP_INSTALL_PREFIX}/templates/{yname}", _read_lf(os.path.join(ROOT, "templates", yname)), 0o644)
-        icon_bytes = _read_bin(os.path.join(ROOT, "share", "images", "pocketcon.png"))
-        _add_bytes(tf, f"{APP_INSTALL_PREFIX}/share/images/pocketcon.png", icon_bytes, 0o644)
-        _add_bytes(tf, "./usr/share/APPLaunch/share/images/pocketcon.png", icon_bytes, 0o644)
-        _add_bytes(tf, "./usr/share/APPLaunch/applications/pocketcon.desktop", _read_lf(os.path.join(ROOT, "pocketcon.desktop")), 0o644)
+        icon_bytes = _read_bin(os.path.join(ROOT, "share", "images", "zeroconsole.png"))
+        _add_bytes(tf, f"{APP_INSTALL_PREFIX}/share/images/zeroconsole.png", icon_bytes, 0o644)
+        _add_bytes(tf, "./usr/share/APPLaunch/share/images/zeroconsole.png", icon_bytes, 0o644)
+        _add_bytes(tf, "./usr/share/APPLaunch/applications/zeroconsole.desktop", _read_lf(os.path.join(ROOT, "zeroconsole.desktop")), 0o644)
     data_gz = data_buf.getvalue()
 
     # 3. Assemble Debian .deb ar archive
