@@ -1,3 +1,15 @@
+<!-- en-overview-added -->
+> **English Overview** · *Full Chinese documentation is preserved below.*
+
+# ZeroConsole
+
+Pocket USB serial console tool for **M5Stack CardputerZero**, tailored for Cisco / Ruijie / Huawei network devices.
+
+- **Hardware / Platform**: M5Stack CardputerZero (ARM64 Linux, 320×170)
+- **Author**: [Hebian (`wwhebian-sudo`)](https://github.com/wwhebian-sudo)
+
+---
+
 # ZeroConsole v0.3
 
 专为 **M5Stack CardputerZero** 打造的口袋网络设备 Console 调试工具，原生适配 `320×170` RGB565 屏幕与 46 键实体键盘，支持 **Cisco IOS / 锐捷 RGOS / 华为 VRP** 交换机与路由器。
